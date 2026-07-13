@@ -1,0 +1,8 @@
+curl -X POST 'http://localhost:8080/common/export/export' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "mallId": 123,
+    "startCreateTime": 1696118400000,
+    "endCreateTime": 1698796799000
+  }' \
+  -o download.xlsx

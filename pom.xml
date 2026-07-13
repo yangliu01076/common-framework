@@ -13,6 +13,7 @@
     <modules>
         <module>common</module>
         <module>statemachine</module>
+        <module>easy-use</module>
     </modules>
 
     <properties>
@@ -25,6 +26,8 @@
         <spring-boot.version>2.7.15</spring-boot.version>
         <lombok.version>1.18.30</lombok.version>
         <jackson.version>2.15.2</jackson.version>
+        <easyexcel.version>2.2.11</easyexcel.version>
+        <springboot.version>2.7.15</springboot.version>
     </properties>
 
     <dependencies>

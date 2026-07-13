@@ -1,0 +1,81 @@
+// 定义所有子模块共用的插件和环境
+plugins {
+    id 'java-library'
+}
+
+// 统一设置 Java 8 编译环境
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+ext {
+    lombokVersion = '1.18.26'
+    springBootVersion = '2.7.15'
+    easyexcelVersion = '2.2.11'
+    jacksonVersion = '2.15.2'
+
+
+}
+
+// 统一设置编码为 UTF-8
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+// 统一配置所有子模块的仓库地址
+allprojects {
+    repositories {
+        // 优先从本地缓存获取
+        mavenLocal()
+
+        // 阿里云公共仓库（聚合了中央仓库等）
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        // 阿里云 Google 仓库（如果依赖了 Android 或 Google 相关库）
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        // 阿里云 gradle-plugin 仓库
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+
+        // 如果你公司有内部私服，可以在这里加一行（把地址换成你们的）
+        // maven { url 'http://你们的内部nexus地址/repository/maven-public/'; allowInsecureProtocol = true }
+
+        // 兜底：官方中央仓库
+        mavenCentral()
+    }
+}
+
+// 统一配置所有子模块的插件、环境和依赖
+subprojects {
+    // 1. 在这里给每个子模块应用 java 插件
+    apply plugin: 'java-library'
+
+    // 2. 统一设置 Java 8 编译环境
+    java {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+    // 3. 统一设置编码为 UTF-8
+    tasks.withType(JavaCompile) {
+        options.encoding = 'UTF-8'
+    }
+
+    // 4. 统一配置仓库
+    repositories {
+        mavenLocal()
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+        mavenCentral()
+    }
+
+    // 5. 统一配置依赖
+    dependencies {
+        // Lombok 必须使用 compileOnly，不能打进包里
+        compileOnly "org.projectlombok:lombok:${lombokVersion}"
+        // 注解处理器，让 Lombok 生效
+        annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+
+        // 全局测试依赖
+        testImplementation "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
+    }
+}

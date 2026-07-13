@@ -1,0 +1,49 @@
+# ================= Gradle 相关 =================
+# Gradle 缓存与包装器临时文件
+.gradle/
+gradle-app.setting
+
+# Gradle 构建产物目录
+build/
+
+# 避免 gradle-wrapper.jar 被忽略（这个文件需要提交到 Git，保证别人也能运行 gradlew）
+!gradle/wrapper/gradle-wrapper.jar
+
+# ================= Maven 遗留产物 =================
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# ================= IDE: IntelliJ IDEA =================
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# ================= IDE: Eclipse / STS =================
+.settings/
+.classpath
+.project
+.factorypath
+
+# ================= Java 编译与运行时 =================
+*.class
+hs_err_pid*
+replay_pid*
+
+# ================= 日志文件 =================
+*.log
+logs/
+
+# ================= 操作系统杂项 =================
+.DS_Store
+Thumbs.db
+desktop.ini

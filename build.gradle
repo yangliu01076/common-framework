@@ -41,6 +41,13 @@ allprojects {
         // 兜底：官方中央仓库
         mavenCentral()
     }
+    configurations.all {
+        resolutionStrategy {
+            force "com.fasterxml.jackson.core:jackson-databind:${jacksonVersion}"
+            force"com.fasterxml.jackson.datatype:jackson-datatype-jsr310:${jacksonVersion}"
+        }
+
+    }
 }
 
 // 统一配置所有子模块的插件、环境和依赖
